@@ -6,7 +6,7 @@ gem "dotenv-rails", "~> 3.1"
 gem "haml-rails"
 gem "importmap-rails"
 gem "jbuilder"
-gem "kamal", "~> 2.13", require: false
+gem "kamal", "~> 2.13", require: false, group: :development
 gem "puma", ">= 5.0"
 gem "rails", "~> 8.1.4", ">= 8.1.4.1"
 gem "sqlite3"
