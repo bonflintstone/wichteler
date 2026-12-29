@@ -1,8 +1,14 @@
 .container.text-center
   %h1.text-6xl.mb-3 Wichtelei
-  
-  %h2.text-3xl.mb-10 Wer bist du?
 
-  .grid.grid-cols-2.gap-5
+  %h2.text-3xl.mb-3= @game.name
+
+  %p.mb-10
+    Schick jeder Person nur ihren eigenen Link. Wer diese Seite kennt, kann alle Lose sehen –
+    teile sie also nicht mit der Gruppe.
+
+  .grid.grid-cols-1.gap-5
     - @game.participants.each do |participant|
-      = link_to participant.name, participant, class: 'text-2xl bg-green-700 rounded-md p-2'
+      .bg-green-700.rounded-md.p-2
+        %p.text-2xl= participant.name
+        %input.w-full.text-black.text-center.rounded-sm.px-2{ type: "text", readonly: true, value: participant_url(participant), "aria-label": "Link für #{participant.name}" }

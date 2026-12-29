@@ -10,17 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2024_11_23_161012) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_29_100000) do
   create_table "games", force: :cascade do |t|
     t.string "name"
+    t.string "token", null: false
+    t.index ["token"], name: "index_games_on_token", unique: true
   end
 
   create_table "participants", force: :cascade do |t|
     t.string "name"
     t.integer "receiver_id"
     t.integer "game_id"
+    t.string "token", null: false
     t.index ["game_id"], name: "index_participants_on_game_id"
     t.index ["receiver_id"], name: "index_participants_on_receiver_id"
+    t.index ["token"], name: "index_participants_on_token", unique: true
   end
 
   add_foreign_key "participants", "games"
